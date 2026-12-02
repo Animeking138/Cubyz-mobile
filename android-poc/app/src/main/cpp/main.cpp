@@ -1,3 +1,5 @@
+#define VK_USE_PLATFORM_ANDROID_KHR
+
 #include <android/log.h>
 #include <android_native_app_glue.h>
 #include <vulkan/vulkan.h>
@@ -5,7 +7,6 @@
 
 #include <algorithm>
 #include <cstring>
-#include <string>
 #include <vector>
 
 #define LOG_TAG "CubyzVulkanProbe"
@@ -198,7 +199,7 @@ void android_main(android_app* app) {
 
     while (!app->destroyRequested) {
         android_poll_source* source = nullptr;
-        const int timeout = (app->window == nullptr) ? -1 : 0;
+        const int timeout = (app->window == nullptr) ? -1 : 16;
         const int result = ALooper_pollOnce(timeout, nullptr, nullptr,
                                             reinterpret_cast<void**>(&source));
         if (result >= 0 && source != nullptr) {
