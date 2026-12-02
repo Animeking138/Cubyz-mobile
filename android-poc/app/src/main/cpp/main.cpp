@@ -104,6 +104,8 @@ bool createVulkanProbe(ANativeWindow* window) {
              VK_VERSION_MAJOR(properties.apiVersion),
              VK_VERSION_MINOR(properties.apiVersion),
              VK_VERSION_PATCH(properties.apiVersion));
+        LOGI("Vulkan 1.3 core commands available: %s",
+             properties.apiVersion >= VK_API_VERSION_1_3 ? "yes" : "no");
         LOGI("Driver version: %u, vendor=0x%04x, device=0x%04x",
              properties.driverVersion, properties.vendorID, properties.deviceID);
 
