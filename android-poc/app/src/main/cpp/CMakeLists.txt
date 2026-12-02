@@ -12,6 +12,10 @@ add_library(cubyz_vulkan_probe SHARED main.cpp)
 target_compile_features(cubyz_vulkan_probe PRIVATE cxx_std_17)
 target_compile_options(cubyz_vulkan_probe PRIVATE -Wall -Wextra)
 
+# NativeActivity locates this entry point dynamically. Force the static
+# native_app_glue object into the shared library so the symbol is exported.
+target_link_options(cubyz_vulkan_probe PRIVATE "-u" "ANativeActivity_onCreate")
+
 find_library(android-lib android REQUIRED)
 find_library(log-lib log REQUIRED)
 find_library(vulkan-lib vulkan REQUIRED)
